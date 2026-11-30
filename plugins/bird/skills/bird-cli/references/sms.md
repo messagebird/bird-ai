@@ -22,7 +22,7 @@ Branch on what they asked for:
 
 ## List
 
-`bird sms list` returns a page of sent messages, newest first, as a cursor envelope (`{ "data": [...], "next_cursor": ... }`); page with `--limit` and `--starting-after`. `list` only emits JSON, so pull fields with `jq`.
+`bird sms list` returns a page of messages, sent and received, newest first, as a cursor envelope (`{ "data": [...], "next_cursor": ... }`); page with `--limit` and `--starting-after`. Filters narrow it: `bird sms list --direction inbound --messaging-profile-id <profile-id>` returns the replies one messaging profile received. `list` only emits JSON, so pull fields with `jq`.
 
 ## Get
 

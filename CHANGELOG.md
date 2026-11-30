@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.95.2
+
+- The bird-cli skill uploads Apple Messages for Business evidence with bird compliance attachments upload; the AMB-specific upload is deprecated.
+
 ## 0.95.1
 
 - The bundled skill's guide to `bird sms senders` now says a 412 on claiming or registering a sender can also mean the organization's business verification is incomplete.
