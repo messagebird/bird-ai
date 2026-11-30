@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.95.1
+
+- The bundled skill's guide to `bird sms senders` now says a 412 on claiming or registering a sender can also mean the organization's business verification is incomplete.
+- The Bird CLI skill now explains that `bird whatsapp suppressions remove` and `bird amb suppressions remove` end one suppression record only, and that another open suppression or the recipient's own opt-out keeps blocking that address.
+- After `bird whatsapp suppressions remove`, the Bird CLI skill now checks `bird preferences list` for the recipient's own STOP instead of reporting the address reachable from an empty suppression list.
+
 ## 0.95.0
 
 - Add `sip_trunking_enabled`, `did_delivery_enabled` and `workspace_users_enabled` to voice trunks: each trunk reports them, and you can set them when you create or update one.
