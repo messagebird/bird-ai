@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.95.3
+
+- The SMS skill describes `bird sms list` as covering received messages too, and shows how to list the replies one messaging profile received.
+- Clarify when Bird sends an identity header alongside From in the SIP trunk gateway field descriptions.
+
 ## 0.95.2
 
 - The bird-cli skill uploads Apple Messages for Business evidence with bird compliance attachments upload; the AMB-specific upload is deprecated.
