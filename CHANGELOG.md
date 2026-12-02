@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.96.0
+
+- An email broadcast whose audience is larger than a daily or monthly sending limit now sends what the limits allow, then waits or pauses, so a broadcast's send quota reports `allowed` as the part that fits and `can_start` as true when any of it fits.
+- The Bird CLI skill's Apple Messages for Business guide now sends review evidence through `bird compliance attachments upload` only, since the Apple-specific upload command no longer exists.
+- `bird amb attachments download` now serves Bird's own copy of an attachment you uploaded, kept for 30 days after the upload; download it within that window, or keep your own copy, since it returns a permanent `410` once the copy is gone. An upload Bird accepted without a copy, including one from before Bird kept copies, still downloads from Apple; after its `expires_at`, a refusal from Apple returns `410`.
+- The Bird CLI skill explains how to limit an API key to named messaging profiles with `resources` in the request body, and what a limit does not cover.
+
 ## 0.95.3
 
 - The SMS skill describes `bird sms list` as covering received messages too, and shows how to list the replies one messaging profile received.
