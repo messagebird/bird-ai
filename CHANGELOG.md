@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.98.0
+
+- The `bird-cli` skill covers WhatsApp welcome sequences with `bird whatsapp welcome-sequences`.
+
 ## 0.97.0
 
 - The `bird-cli` skill covers voice sequence authoring with `bird voice sequences`.

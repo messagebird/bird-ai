@@ -11,6 +11,7 @@ Follow [draft preview](whatsapp-preview.md) to validate supported content and re
 Authenticate through [account access](authenticate.md), then read the matching procedure:
 
 - [Send, list, inspect and follow message events](whatsapp-messages.md), including message media.
+- [Upload a file once and send it by ID](whatsapp-files.md), as message media or a template's media header.
 - [Acknowledge a received message or manage reactions](whatsapp-receipts-and-reactions.md).
 - [Inspect, precheck, connect or manage numbers and business accounts](whatsapp-numbers-and-accounts.md).
 - [See, add or end address suppressions](whatsapp-suppressions.md).
