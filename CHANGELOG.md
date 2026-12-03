@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.97.0
+
+- The `bird-cli` skill covers voice sequence authoring with `bird voice sequences`.
+- The Bird skill explains how to inspect recorded holds, consultations and transfer outcomes on a dashboard call leg.
+
 ## 0.96.1
 
 - Describe that a WhatsApp message Bird sent from a stored file serves that file alongside received media: the file expires 30 days after it was uploaded, so the download returns `410` while the message still exists and `404` once the message is gone; a message sent by `url` carries no stored file.

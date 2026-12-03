@@ -35,6 +35,7 @@ Each `references/` link below points to a file beside this one. If your copy has
 - Triage the WhatsApp inbox — list conversations, read a thread, assign, label, resolve or mark one read (`bird whatsapp conversations`) → [whatsapp-conversations](references/whatsapp-conversations.md)
 - Set up the WhatsApp Business Agent on a number — onboard it, give it FAQs, websites, files and skills, test it, then turn it on (`bird whatsapp agents`) → [whatsapp-agents](references/whatsapp-agents.md)
 - Inspect voice calls, find out why one was refused, configure a SIP trunk or an inbound number, manage ring groups for the browser phone, register or verify an outbound caller ID, enable or disable calling to a country, or place a test call (`bird voice`) → [voice](references/voice.md)
+- Author, check, preview and publish a voice sequence, read the node catalogue, or read and cancel its runs (`bird voice sequences`) → [voice-sequences](references/voice-sequences.md)
 - Buy an eSIM, add data, deliver installation details, or manage recurring packages (`bird esim`) → [eSIM](references/esim.md)
 - Provision Realtime apps and rotate the keys their clients connect with (`bird realtime`) → [realtime](references/realtime.md)
 - Verify a recipient with a one-time passcode — send a code, then check what they submit (`bird verify verifications`) → [verify](references/verify.md)
