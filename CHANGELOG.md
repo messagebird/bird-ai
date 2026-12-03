@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.99.0
+
+- The Bird CLI skill covers uploading a WhatsApp file and sending it by ID as message media or a template's media header.
+
 ## 0.98.0
 
 - The `bird-cli` skill covers WhatsApp welcome sequences with `bird whatsapp welcome-sequences`.
