@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.99.1
+
+- The Bird CLI skill now points to the dashboard for checking or changing an API key's resource limit, where it advised replacing the key.
+- The bird-cli skill's IP pool reference now explains organization and workspace routing, and sets a new pool as the default only in the workspaces whose default should change.
+- The bundled Bird CLI skill now recommends maximum pricing before a marketing WhatsApp template's languages are written.
+
 ## 0.99.0
 
 - The Bird CLI skill covers uploading a WhatsApp file and sending it by ID as message media or a template's media header.
