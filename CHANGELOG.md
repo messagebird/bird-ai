@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.101.0
+
+- The `bird-cli` skill now covers `bird whatsapp stats inbound by-ad` and `bird whatsapp stats inbound by-post`.
+- The `bird-cli` skill's signup steps now cover choosing the wallet currency with `--currency-code` on `bird auth create-org`.
+
 ## 0.100.0
 
 - Add `no_route_cause` to voice legs when Bird can confirm why a call returned `no_route_found`.
