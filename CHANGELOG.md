@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.100.0
+
+- Add `no_route_cause` to voice legs when Bird can confirm why a call returned `no_route_found`.
+- Tell agents that the Bird dashboard is at https://bird.com/dashboard, and link to it from error and next steps that need a top-up or another dashboard-only action, so people are no longer sent to the separate app.bird.com platform.
+
 ## 0.99.1
 
 - The Bird CLI skill now points to the dashboard for checking or changing an API key's resource limit, where it advised replacing the key.

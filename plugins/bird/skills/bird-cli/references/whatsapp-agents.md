@@ -35,7 +35,7 @@ Changes reach WhatsApp before the command returns and apply from the next conver
 
 ## Traps
 
-- **Handoffs are not on the CLI.** Taking or releasing a conversation, and the handoff log, stay in the dashboard.
+- **Handoffs are not on the CLI.** Taking or releasing a conversation, and the handoff log, stay in the dashboard, under https://bird.com/dashboard/w/whatsapp/conversations.
 - **An ineligible number is refused with `412`,** and so is an account whose business AI terms are outstanding. The error carries the step that resolves it.
 - **`test` answers from the live configuration.** There is no draft; rehearse on a second number or keep `ai_audience` at `allowlist`.
 - **Uploading through MCP needs a local server.** The hosted MCP server has no `whatsapp_agents_files_upload` tool, since a path there would read the server's own disk.

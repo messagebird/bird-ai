@@ -43,7 +43,7 @@ The replacement inherits the source key's name, source IP restrictions and permi
 - **Omitting `expires_at` mints a key with no expiry**, and nothing can add one later. That key survives revocation of the grant that created it.
 - **`scopes` is the complete set, not an addition**, and it cannot be widened later from the CLI at all. The same holds for `--scope` over a `--body-file`: the flags replace the file's array rather than appending to it.
 - **The token appears once.** Nothing re-reads it; the dashboard shows only a prefix and a fingerprint.
-- **Retiring a key outright is a dashboard action.** There is no revoke command; `rotate --grace-period 0` revokes a key but leaves a live replacement behind, so it is a cutover, not a clean-up.
+- **Retiring a key outright is a dashboard action**, on https://bird.com/dashboard/w/api-keys. There is no revoke command; `rotate --grace-period 0` revokes a key but leaves a live replacement behind, so it is a cutover, not a clean-up.
 - **A rotation drops the expiry.** The replacement never expires however short-lived the source key was, and `--expires-at` is a `create` flag only.
 - **A retried rotate without `--idempotency-key` loses the token.** The second attempt fails `409` because the key is already rotated, and the first attempt's token is unreadable from then on.
 

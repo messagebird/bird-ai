@@ -16,3 +16,5 @@ Each step's `--response-schema` prints what it returns, and each write's `--exam
 ## Done when
 
 `bird auth status` reports `valid: true` for the new workspace.
+
+Tell the person that they sign in to the dashboard at https://bird.com/dashboard with this email. No password is needed: they sign in with the link or code Bird emails them.

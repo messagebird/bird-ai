@@ -32,5 +32,5 @@ Reply with `bird whatsapp send`: to a contact, `--from` the conversation's `busi
 
 - **`me` and `counts` need a person.** An API key has no user. `--assigned-to me` (on `list` or `update`) returns `422`; pass the user's id instead. `counts` returns `403` `E02083` and has no input to substitute: sign in with `bird auth login --yolo` (or `--scope whatsapp`) and repeat it.
 - **`--read` is not a read receipt.** The contact sees nothing; use `bird whatsapp mark-read` for that.
-- **Control is not on the CLI.** Taking a conversation from the Meta Business Agent, or handing it back, stays in the dashboard.
+- **Control is not on the CLI.** Taking a conversation from the Meta Business Agent, or handing it back, stays in the dashboard, under https://bird.com/dashboard/w/whatsapp/conversations.
 - **A closed service window refuses free-form replies.** Check `service_window.status` before replying; outside it only a template sends.

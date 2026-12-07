@@ -9,6 +9,8 @@ description: Use when operating Bird through the bird CLI to preview or send mes
 
 This skill requires the `bird` CLI. If `command -v bird` finds nothing, install it by following the [CLI installation instructions](https://bird.com/docs/cli#install).
 
+When a task needs the web dashboard, send the person to https://bird.com/dashboard. app.bird.com and dashboard.messagebird.com are separate, older platforms: an account made here does not exist there, so signing in or resetting a password there fails. A dashboard link without an ID, such as https://bird.com/dashboard/o/billing/overview, opens the organization or workspace the browser used last, so name the one the task is for and ask the person to switch to it if the page shows another.
+
 Each `references/` link below points to a file beside this one. If your copy has no `references/` folder, read the same path from the Bird MCP server as `skill://bird-cli/references/<file>`, or from `https://raw.githubusercontent.com/messagebird/bird-ai/main/plugins/bird/skills/bird-cli/references/<file>`.
 
 ## The path

@@ -67,7 +67,7 @@ A template language can link reusable sections from `bird email blocks` instead 
 
 - `… languages get <emt_…> <emv_…> <lang> --authoring` returns the source HTML with `<!--bird:shared-block:UUID-->` comments, the `shared_blocks` map, `authoring_mode` and the `revision` to save with. Without `--authoring` the read returns filled HTML and `has_shared_blocks`.
 - `… languages set` saves the comments, the `shared_blocks` map (`--body-file` only), the `revision` and an empty `text` together; `--replace-custom-text` replaces existing custom plain text.
-- Only an HTML-authored language (`authoring_mode: html`) links blocks through commands. A visually authored linked language is edited in the dashboard and refuses body replacement with `E04108`.
+- Only an HTML-authored language (`authoring_mode: html`) links blocks through commands. A visually authored linked language is edited in the dashboard, under https://bird.com/dashboard/w/email/templates, and refuses body replacement with `E04108`.
 - A linked language refuses a body save without `shared_blocks` (`E04109`), and `duplicate` and `rollback` keep the links.
 
 ## Check in CI

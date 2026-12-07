@@ -16,7 +16,7 @@ Each row is the party's `id` (`cid_…`), its `name`, and its `answers` — the 
 
 The `id` is what a registration names. From the CLI that means the 10DLC brand commands, and only those: `bird sms 10dlc brands create --identity-id cid_…` records which business the brand is for, and `bird sms 10dlc brands submissions create` takes it too — it can attach a party to a brand registered without one, though it cannot move a brand to a different party.
 
-Toll-free verifications and a country's sender registration also name a party, but their operations are dashboard-only, so there is no CLI command to pass an id to. Use the dashboard for those.
+Toll-free verifications and a country's sender registration also name a party, but their operations are dashboard-only, so there is no CLI command to pass an id to. Use the dashboard for both, from the sender's page under https://bird.com/dashboard/w/sms/senders: a toll-free sender's page starts or continues its verification, and a sender's page starts its registration in a country.
 
 Naming a party does not fill the registration from it, and does not fill the party from the registration. It records the association; the brand is still registered from the details in the request.
 

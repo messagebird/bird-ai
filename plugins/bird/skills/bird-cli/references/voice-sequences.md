@@ -10,7 +10,7 @@ Voice sequences are in preview: steps, entry data and the definition format can 
 - `bird voice sequences node-types` and `templates`: the catalogue to author from.
 - `bird voice sequences runs`: `list <vsq_…>`, `get <run-id>`, `steps list <run-id>`, `cancel <run-id>`.
 
-Statistics, real-call draft tests and node-version upgrades are in the dashboard only.
+Statistics, real-call draft tests and node-version upgrades are in the dashboard only, under https://bird.com/dashboard/w/voice/sequences.
 
 ## Permissions
 
