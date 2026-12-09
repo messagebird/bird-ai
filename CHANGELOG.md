@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.102.0
+
+- The `bird-cli` skill now covers reading and changing a WhatsApp number's calling settings with `bird whatsapp numbers calling`.
+
 ## 0.101.0
 
 - The `bird-cli` skill now covers `bird whatsapp stats inbound by-ad` and `bird whatsapp stats inbound by-post`.

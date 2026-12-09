@@ -31,6 +31,7 @@ Each `references/` link below points to a file beside this one. If your copy has
 - Preview a WhatsApp message (`bird whatsapp preview`) → [Preview](references/whatsapp.md#preview) (local — skips Step 0)
 - Send or inspect WhatsApp messages, receipts, reactions, senders, suppressions, keyword rules or statistics (`bird whatsapp`) → [WhatsApp operations](references/whatsapp.md)
 - Connect a number the workspace holds to WhatsApp (`bird whatsapp numbers create`) or repair a failed one when its `next` carries a `repairWhatsAppNumber` step (`bird whatsapp numbers repair`), or find the dashboard guide for one held with another provider, one in the WhatsApp Business app, or one on personal WhatsApp → [Connecting a number](references/whatsapp-numbers-and-accounts.md#connecting-a-number)
+- Read or change whether people can call a WhatsApp number: call button, call hours, callback prompt (`bird whatsapp numbers calling get` / `update`) → [WhatsApp numbers](references/whatsapp-numbers-and-accounts.md)
 - Upload a file to send by ID as WhatsApp message media or a template header, or read one back (`bird whatsapp files`) → [whatsapp-files](references/whatsapp-files.md)
 - Browse WhatsApp templates, their versions, and each version's per-language content (`bird whatsapp templates`) → [whatsapp-templates](references/whatsapp-templates.md)
 - Draft, edit, check, test, send, cancel or follow a WhatsApp broadcast to an audience (`bird whatsapp broadcasts`) → [whatsapp-broadcasts](references/whatsapp-broadcasts.md)
