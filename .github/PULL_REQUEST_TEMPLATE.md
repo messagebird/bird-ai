@@ -1,8 +1,8 @@
 <!--
-This repository is a read-only release mirror generated from Bird's internal
-monorepo. Reviewed changes are ported into the monorepo (with Co-authored-by
-credit) and ship in the next release. The plugin tree is generated — see
-CONTRIBUTING in the monorepo.
+This repository is a read-only release mirror. Reviewed changes are ported
+upstream (with Co-authored-by credit) and ship in the next release. Manifests
+under plugins/bird/ are generated; open an issue if a generated manifest needs
+changes.
 -->
 
 ## What does this change?

@@ -1,7 +1,7 @@
 {
   "name": "bird",
-  "version": "0.102.0",
-  "description": "Drive Bird from your coding agent: operate the Bird API from the terminal with the `bird` CLI, send across email, SMS, and WhatsApp Business, and audit a domain's email authentication.",
+  "version": "0.102.1",
+  "description": "Drive Bird from your coding agent: operate the Bird API from the terminal with the bird CLI, send across email, SMS, and WhatsApp Business, and audit a domain's email authentication.",
   "author": {
     "name": "Bird",
     "url": "https://bird.com"
@@ -27,7 +27,7 @@
   "interface": {
     "displayName": "Bird",
     "shortDescription": "Operate Bird from your agent",
-    "longDescription": "Bird is the communications infrastructure AI agents operate. Every agent eventually has to reach a human — verify a sign-up, confirm an order, chase an invoice, answer an inbox, place a call. Connect Bird and Codex does all of it for real: email, SMS, and WhatsApp Business on Bird's own sending infrastructure and carrier connections, calls on Bird SIP trunks, live events to every open browser and app over Bird Realtime — with a delivery timestamp or the exact failure reason instead of a guess.\n\nWhatsApp sends from a business number connected through Meta: a Bird number, a number you own, or your WhatsApp Business app number through coexistence, which keeps the app working on the same number. A personal WhatsApp number moves to the Business app first, or gives up its WhatsApp account. See which numbers you can use at https://bird.com/docs/guides/whatsapp/numbers/overview.\n\nAnd Codex doesn't just send through Bird — it can own the endpoints. It claims its agent a durable email address in one call and answers what arrives there. It buys a phone number, gets it verified for texting, and registers the 10DLC campaign behind it. It sets up a SIP trunk and proves the caller ID with a real verification call. Addresses, numbers, trunks, and the compliance behind them — acquired in conversation.\n\nWhatever your account can do, Codex can do here. The tools are generated from Bird's live API — the same surface Bird's own dashboard runs on — so the list Codex shows is always the current one and grows as Bird does. Some of it works before you even connect: grade any domain's live email authentication, analyze headers and DMARC reports, or search Bird's docs, no account needed.\n\nYou sign in with Bird when you connect, so there is no API key to paste and no secret sitting in your config.toml. Codex gets only the permissions you already hold, and you can revoke them from your Bird profile.\n\nA good first ask: \"Send me a test email and tell me the moment it's delivered.\" Building an agent? \"Claim yourself an email address and reply to whatever arrives.\"",
+    "longDescription": "Bird is the communications infrastructure AI agents operate. When an agent needs to reach a person, it can verify a sign-up, confirm an order, follow up on an invoice, answer an inbox, or place a call. Connect Bird and Codex handles email, SMS, and WhatsApp Business on Bird's sending infrastructure and carrier connections, calls on Bird SIP trunks, and Realtime app and key provisioning (publish live Realtime events from your server using a Bird SDK), then checks delivery status and available receipt or failure details (carriers do not always confirm final SMS delivery).\n\nWhatsApp sends from a business number connected through Meta: a Bird number, a number you own, or your WhatsApp Business app number through coexistence, which keeps the app working on the same number. A personal WhatsApp number moves to the Business app first, or gives up its WhatsApp account. See Bird's WhatsApp numbers overview in the documentation to check which numbers you can use.\n\nCodex can also set up and manage the underlying endpoints. It claims an email address in one call and answers incoming mail, buys a phone number, helps prepare SMS sender and 10DLC campaign registrations (toll-free submission uses the Bird dashboard, and carrier approval is required before live texting), and configures a SIP trunk with caller ID verification.\n\nThe tools are generated from Bird's live API (the same API Bird's dashboard uses), so Codex reflects current account capabilities as Bird grows. Without a Bird account, you can grade a domain's live email authentication, analyze headers and DMARC reports, or search Bird's docs through the local bird CLI (the email-audit skill) or the anonymous MCP endpoint at mcp.bird.com/public; the plugin's default MCP connection at mcp.bird.com requires OAuth sign-in.\n\nYou sign in with Bird when you connect, with no API key to paste and no secret stored in config.toml. Codex gets only the permissions you already hold, and you can revoke access from your Bird profile.\n\nTry asking: \"Send me a test email and check its delivery status,\" or \"Claim an email address and reply to incoming messages.\"",
     "developerName": "Bird",
     "category": "Developer Tools",
     "capabilities": [
@@ -35,9 +35,9 @@
       "Write",
       "Interactive"
     ],
-    "websiteURL": "https://www.bird.com",
+    "websiteURL": "https://bird.com",
     "supportURL": "https://bird.com/docs",
-    "termsOfServiceURL": "https://bird.com/en-gb/legal/website-terms-of-use",
+    "termsOfServiceURL": "https://bird.com/legal/website-terms-of-use",
     "defaultPrompt": [
       "Send an email with the bird CLI",
       "List sent emails and check if one bounced",

@@ -9,7 +9,7 @@
 - Business hours and time zone: ___
 - Escalation contact: ___
 
-Manage booking enquiries through Apple Messages for Business using my business knowledge and booking system. Use [amb-receive-reply](../../skills/amb-receive-reply/SKILL.md) and the shared Message safety rules supplied in my lasting instructions; stop if absent.
+Manage booking inquiries through Apple Messages for Business using my business knowledge and booking system. Use [amb-receive-reply](../../skills/amb-receive-reply/SKILL.md) and the shared Message safety rules supplied in my lasting instructions; stop if absent.
 
 ## Knowledge
 

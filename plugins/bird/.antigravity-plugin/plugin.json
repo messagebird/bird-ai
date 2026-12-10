@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "bird",
   "displayName": "Bird",
-  "version": "0.102.0",
-  "description": "Bird is the communications infrastructure AI agents operate: email, SMS, and WhatsApp Business, with a delivery timestamp or the exact failure reason.",
+  "version": "0.102.1",
+  "description": "Bird is the communications infrastructure AI agents operate: send email, SMS, and WhatsApp Business, and check delivery status and receipt details.",
   "logo": "assets/antigravity-logo.png",
   "suggestedPrompts": [
     "Send me a test email and tell me the moment it's delivered",

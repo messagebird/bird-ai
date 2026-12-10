@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.102.1
+
+- Update plugin descriptions, Codex listing text, and template READMEs for clearer wording and canonical Bird URLs.
+- The `bird-cli` skill now covers `--permission-mode` on `bird whatsapp numbers calling update`, and the `permission_mode`, `call_quality_rating` and `call_limit` fields on `bird whatsapp numbers calling get`.
+
 ## 0.102.0
 
 - The `bird-cli` skill now covers reading and changing a WhatsApp number's calling settings with `bird whatsapp numbers calling`.

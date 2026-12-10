@@ -1,8 +1,8 @@
 {
   "name": "bird",
   "displayName": "Bird (bird.com)",
-  "version": "0.102.0",
-  "description": "Drive Bird from your coding agent: operate the Bird API from the terminal with the `bird` CLI, send across email, SMS, and WhatsApp Business, and audit a domain's email authentication.",
+  "version": "0.102.1",
+  "description": "Drive Bird from your coding agent: operate the Bird API from the terminal with the bird CLI, send across email, SMS, and WhatsApp Business, and audit a domain's email authentication.",
   "author": {
     "name": "Bird",
     "url": "https://bird.com"
