@@ -12,6 +12,9 @@
 - [Read notable campaigns](competitive-notable.md)
 - [Read sending patterns](competitive-send-time.md)
 - [Compare volume over time](competitive-volume-series.md)
+- [Estimate a read's cost](competitive-pricing-estimate.md)
+- [Declare the workspace's company](competitive-declaration.md)
+- [Cap spending per person or API key](competitive-spend-caps.md) (organization admins)
 - [Remove a watched brand](competitive-delete.md)
 
 These operations inherit JSON output, exit-code, retry, and credential-resolution conventions from the `bird-cli` entry. The API validates allowed values; the CLI checks required argument presence.

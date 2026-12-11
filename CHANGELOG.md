@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.104.0
+
+- Document `bird amb invitations` commands in the Apple Messages CLI reference.
+- Add a Bird CLI skill guide for declaring your workspace's company in Competitive Insights: reading the suggestions, confirming which watched brands a declared company stops renewing, declaring a company or `not_in_panel`, and checking the verified sending domains before an empty suggestion list is taken to mean the workspace is not in the panel.
+- The seven Competitive Insights panel read tools are no longer marked read-only or idempotent in MCP, because they charge the wallet once a brand's included requests are used and a refresh charges again; MCP hosts can ask before calling them.
+- **Breaking:** Competitive Insights reads now use each watched brand's monthly included requests and are charged to your organization's wallet for brands that have none left, returning 402 when the wallet cannot pay; top up and retry. An answer with no data is charged; one a panel failure cut short is free. Responses include `cost` (what the request was charged, zero when free), `fetched_at` and `replayed`: the same request within 24 hours returns the saved answer for free, and the new `refresh` option reads the panel again.
+- Added `email competitive pricing-estimate`, which estimates what one fresh Competitive Insights read would cost before you make it: how many of its brands would be charged, and the price with tax in your wallet currency.
+- Added `organization email-competitive spend-caps list`, `set` and `delete`, so organization admins can cap what a person or an API key spends on paid Competitive Insights requests each month. A request that would pass its cap is refused and not charged.
+- **Breaking:** Adding a watched brand now starts a recurring charge, monthly by default, to your organization's wallet for each brand your plan does not include. The API returns 402 when the wallet cannot pay the first billing period; top up and retry. Bird periodically buys back eligible paused brands in any of your organization's workspaces once the wallet can pay, so a top-up can pay for one of them before your retry; check the paused brands list in the dashboard, which is free to view, and remove the ones you no longer want before topping up. In the CLI, `email competitive watchlist brands create` now needs an OAuth login and your approval of the request in the browser, so it no longer runs with an API key.
+- Watched brands and watchlist rows now include a `rental` object with its `state` (`active`, `held` or `paused`) and `ends_at`, watchlist rows include the brand's `brand_id`, and the watchlist includes `paused_brands`.
+- **Breaking:** Removing an active watched brand, including one your plan includes, now stops its renewal with no refund and keeps it as `held`, still counting toward your organization's watched-brand limit, until its current billing period ends; removing it again changes nothing, and adding it again before then keeps it at no charge. A paused brand, or one you started watching before watched brands were paid, is removed at once and frees its slot, and adding it again starts a new rental, charged unless your plan includes it.
+- Add `bird email inbox-insights seed-tests preview` and the `email_inbox_insights_seed_tests_preview` MCP tool, which count seed addresses per mailbox provider for a pool, engagement profile and regions before you register a test or save automatic seeding settings, without spending allowance.
+- The Bird CLI skill explains how to estimate a Competitive Insights read's price before making it, and how to cap what a person or API key spends on paid requests.
+
 ## 0.103.0
 
 - The `bird-cli` skill now covers checking whether a contact lets a WhatsApp number call them with `bird whatsapp calling-permissions`.

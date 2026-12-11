@@ -1,6 +1,6 @@
 # Register a seed test
 
-Complete [Insights access](inbox-insights-access.md) with `inbox_insights:write` and an OAuth login; API-key credentials cannot create confirmation proposals. If needed, run [authenticate](authenticate.md) with `bird auth login --scope inbox_insights:write`. Then [read configuration](inbox-insights-seed-configuration.md) for the owned sending domain if its available options are unknown.
+Complete [Insights access](inbox-insights-access.md) with `inbox_insights:write` and an OAuth login; API-key credentials cannot create confirmation proposals. If needed, run [authenticate](authenticate.md) with `bird auth login --scope inbox_insights:write`. Then [read configuration](inbox-insights-seed-configuration.md) for the owned sending domain if its available options are unknown, and [preview the mailbox providers](inbox-insights-seed-preview.md) the chosen options cover.
 
 Confirm that the user's authorization covers registration and its shared organization allowance before acting. Register only when the intended send is ready: registration consumes allowance and returns addresses with `expires_at`, but sends no email. Obtain separate send authorization before including those addresses in a message.
 
