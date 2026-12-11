@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.103.0
+
+- The `bird-cli` skill now covers checking whether a contact lets a WhatsApp number call them with `bird whatsapp calling-permissions`.
+
 ## 0.102.1
 
 - Update plugin descriptions, Codex listing text, and template READMEs for clearer wording and canonical Bird URLs.
