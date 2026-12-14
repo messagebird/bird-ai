@@ -1,6 +1,6 @@
 # Marketing broadcasts
 
-`bird email broadcasts` prepares, sends, and inspects email to an audience. Start with [authentication](authenticate.md): `bird auth status --workflow marketing` checks the broadcast permission; template, domain, and workspace commands have separate permissions.
+`bird email broadcasts` prepares, sends, and inspects email to an audience. Follow the [broadcast permission check for your credential](authenticate.md) before creating or sending. Template, domain, and workspace commands have separate permissions.
 
 `bird workspace get` names the workspace and gives its parent organization ID. The command API does not expose the organization's display name; report the ID as an ID when identifying the account.
 

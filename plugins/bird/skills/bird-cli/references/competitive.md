@@ -14,6 +14,11 @@
 - [Compare volume over time](competitive-volume-series.md)
 - [Estimate a read's cost](competitive-pricing-estimate.md)
 - [Declare the workspace's company](competitive-declaration.md)
+- [Find senders to explore](competitive-explore.md)
+- [Measure a domain you do not watch](competitive-explore-measure.md)
+- [List and open campaigns of a domain you do not watch](competitive-explore-campaigns.md)
+- [Search every sender's campaigns](competitive-explore-search.md)
+- [Research a sending IP or range](competitive-explore-ips.md)
 - [Cap spending per person or API key](competitive-spend-caps.md) (organization admins)
 - [Remove a watched brand](competitive-delete.md)
 
