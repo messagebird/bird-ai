@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.105.2
+
+- The setup guide now covers installing Bird from the Grok Build Marketplace and signing in through Customize > MCPs.
+
 ## 0.105.1
 
 - Documents the contacts quota refusal E10034.

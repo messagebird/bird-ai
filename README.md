@@ -1,10 +1,14 @@
 # Bird AI Marketplace
 
-Skills and hosted MCP configuration for operating [Bird](https://bird.com) from your coding agent. Your agent drives Bird through the `bird` CLI, and clients that read plugin MCP declarations also register Bird's hosted MCP server at `https://mcp.bird.com`.
+Connect your coding agent to [Bird](https://bird.com) through the hosted MCP server at `https://mcp.bird.com` or the `bird` CLI.
 
 ## Quick start
 
-Install the `bird` CLI and sign in with your browser:
+In [Grok Build](#grok-build), install the Bird plugin and sign in through **Customize** > **MCPs**. You can use the hosted server without installing the CLI.
+
+### Terminal setup
+
+To run Bird commands in a terminal, install the `bird` CLI and sign in with your browser.
 
 ```bash
 curl -fsSL https://cli.bird.com/install.sh | sh
@@ -13,12 +17,12 @@ bird auth login
 
 On macOS or Linux, you can also install with Homebrew: `brew install messagebird/tap/bird`.
 
-### Agent-driven setup prompt
+### CLI setup prompt for your agent
 
 Paste this prompt into your coding agent, substituting your client's skill-install step from the sections below for step 3:
 
 ```text
-Set Bird up for me end to end:
+Set up the Bird CLI for me.
 1. Install the Bird CLI: run `curl -fsSL https://cli.bird.com/install.sh | sh`.
 2. Sign me in: run `bird auth login` and open the browser link for me.
 3. Install Bird's skills for this client using the instructions in github.com/messagebird/bird-ai.
@@ -64,9 +68,14 @@ claude plugin install bird@bird-ai
 
 **MCP server:** Registered automatically at `https://mcp.bird.com`. Run `/mcp`, select `bird`, and choose **Authenticate** (or run `claude mcp login bird` before headless `claude -p` sessions) to complete browser OAuth consent.
 
-### Cursor
+### Grok Build
 
-Add `messagebird/bird-ai` under **Settings** > **Plugins** (or copy the skill files into `.cursor/rules/` as `.mdc` files), then register the hosted MCP server in `~/.cursor/mcp.json`:
+1. Open **Customize** > **Plugins** in Grok Build and search for **Bird**.
+2. Under **Marketplace**, open [Bird](https://cursor.com/marketplace/bird) and select **Add to Cursor** or **Add to Grok Build**.
+3. Choose **Add for Myself**, then select **Add Plugin**.
+4. Open **Customize** > **MCPs**, select **Bird**, and follow the browser sign-in prompt.
+
+The plugin includes both skills and registers the hosted MCP server. For MCP without the skills, add this entry to `~/.cursor/mcp.json` and follow step 4.
 
 ```json
 {
@@ -75,8 +84,6 @@ Add `messagebird/bird-ai` under **Settings** > **Plugins** (or copy the skill fi
   }
 }
 ```
-
-Open **Customize** > **MCPs** in the Cursor sidebar and complete the browser sign-in for `bird`.
 
 ### Codex
 
