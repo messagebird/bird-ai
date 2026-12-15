@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.105.1
+
+- Documents the contacts quota refusal E10034.
+
 ## 0.105.0
 
 - Add the Explore campaign list and opening a campaign for Competitive Insights in the CLI, MCP and SDKs. `email competitive explore domains campaigns list` pages through a domain the workspace does not watch, newest first over the window its first page pinned, each page charged as one unit from the wallet. `email competitive explore campaigns get` opens one campaign, charged as one unit; one last seen before the plan's history, or sent from the workspace's own or a watched domain, is refused for free. The Explore estimate prices both, and the campaign-not-found error now covers Explore campaigns too.
