@@ -19,6 +19,7 @@
 - [List and open campaigns of a domain you do not watch](competitive-explore-campaigns.md)
 - [Search every sender's campaigns](competitive-explore-search.md)
 - [Research a sending IP or range](competitive-explore-ips.md)
+- [Compare audiences and research many domains](competitive-explore-audiences.md)
 - [Cap spending per person or API key](competitive-spend-caps.md) (organization admins)
 - [Remove a watched brand](competitive-delete.md)
 

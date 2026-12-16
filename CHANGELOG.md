@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.106.0
+
+- Add Explore audience overlap, competing audiences and bulk domain research for Competitive Insights in the CLI, MCP and SDKs. `email competitive explore domains overlap get` compares a domain's audience with up to 20 named domains, charged one unit per domain the panel answers for. `email competitive explore domains competing-audiences get` lists up to 100 domains whose audiences overlap most with a domain's, charged as one unit. `email competitive explore research` returns each of up to 100 domains' matched brands, with each brand's average daily projected volume over the last 30 days and detected email service providers, charged as one unit for the list. Domains of the same brand repeat its volume, so do not add those rows together. Overlap refuses owned inputs. Competing audiences refuses an owned subject and filters owned result rows. Research omits owned inputs, or refuses the request if all inputs are owned. The Explore estimate prices all three.
+- Research takes a JSON POST body for lists of up to 100 domains. The Explore estimate accepts a JSON POST body alongside its existing GET route. CLI domain-list flags accept comma-separated values or repeated flags, such as `--domains a.example.com,b.example.org` or `--domains a.example.com --domains b.example.org`.
+- For overlap, competing audiences, and bulk domain research, set CLI/SDK automatic retries to zero before requesting `refresh=true`. A repeated refresh can charge again even with the same idempotency key. Hosted MCP can retry within one tool call and has no caller control to disable those retries; leave `refresh` off there and use CLI or an SDK with automatic retries disabled for fresh results.
+- After an uncertain result, repeat without `refresh` only if another charge is authorized. A matching paid answer retained for 24 hours replays free (`replayed=true`, zero `cost` when available). If none is retained, the request can buy another answer while the original request finishes; this does not query purchase status. A new purchase has `replayed=false` and reports its cost; a null `cost` means the amount is unavailable. Use `fetched_at` to judge the answer's age.
+- Verify phone numbers with Flash Call and recover verification results with get and list operations. Read workspace Flash settings with `verify:read` and update them with `verify_management:write`. Bird enables Flash Call per organization; public availability does not activate it for every customer.
+- Competitive Insights help for overlap, competing audiences, and domain research now explains when retries can charge again and which clients can disable automatic retries.
+
 ## 0.105.2
 
 - The setup guide now covers installing Bird from the Grok Build Marketplace and signing in through Customize > MCPs.
