@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.106.1
+
+- The `bird-cli` skill's Competitive Insights access step now runs the re-login a refused command suggests, which keeps the scopes the login already has and adds `competitive:read` or `competitive:write`, so later workspace, email, and domain reads keep working.
+
 ## 0.106.0
 
 - Add Explore audience overlap, competing audiences and bulk domain research for Competitive Insights in the CLI, MCP and SDKs. `email competitive explore domains overlap get` compares a domain's audience with up to 20 named domains, charged one unit per domain the panel answers for. `email competitive explore domains competing-audiences get` lists up to 100 domains whose audiences overlap most with a domain's, charged as one unit. `email competitive explore research` returns each of up to 100 domains' matched brands, with each brand's average daily projected volume over the last 30 days and detected email service providers, charged as one unit for the list. Domains of the same brand repeat its volume, so do not add those rows together. Overlap refuses owned inputs. Competing audiences refuses an owned subject and filters owned result rows. Research omits owned inputs, or refuses the request if all inputs are owned. The Explore estimate prices all three.
