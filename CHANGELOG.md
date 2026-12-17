@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.107.0
+
+- **Breaking:** Use `connectors_get` to inspect connector setup in MCP. `webhooks_create` now requires credentials for connectors. MCP also flags potentially irreversible changes, test deliveries and paid Competitive Insights reads.
+- The bird-cli skill now explains how to fill email broadcast template inputs from contact fields, including the per-recipient size limit.
+- The `bird-cli` skill now asks for only `voice:write` before placing a call with `bird voice calls create` or `voice_calls_create`.
+
 ## 0.106.1
 
 - The `bird-cli` skill's Competitive Insights access step now runs the re-login a refused command suggests, which keeps the scopes the login already has and adds `competitive:read` or `competitive:write`, so later workspace, email, and domain reads keep working.
