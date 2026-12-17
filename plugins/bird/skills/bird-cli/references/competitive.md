@@ -1,7 +1,7 @@
 # Competitive email intelligence
 
 0. Complete [Competitive access](competitive-access.md) for the intended workspace.
-1. Choose the requested operation below. Read operations leave the watchlist unchanged; adding or removing an entry changes the organization's allowance usage.
+1. Choose the requested operation below. Read operations leave the watchlist unchanged, but they are charged to the wallet once a watched brand's monthly included requests run out, and billed Explore reads are always charged (Find and its lookups are free and need no estimate): price a watched read with [Estimate a read's cost](competitive-pricing-estimate.md) and an Explore read with its own estimate ([Find senders to explore](competitive-explore.md)), and ask the user before spending more than 1 in the wallet's own currency (USD 1 or EUR 1). Adding a brand starts a paid monthly rental, and removing one stops its renewal.
 
 - [Search brands](competitive-search.md)
 - [Add a watched brand](competitive-create.md)

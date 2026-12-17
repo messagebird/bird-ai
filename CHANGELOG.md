@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.107.1
+
+- Competitive Insights now guides agents to estimate watched-brand reads with `bird email competitive pricing-estimate` or the `email_competitive_pricing_estimate` MCP tool and ask before spending more than 1 in the wallet’s currency. Direct calls can still charge the wallet. In the CLI, use `--max-retries 0` before the first paid read. This stops CLI retries, but the HTTP transport can still resend. Hosted MCP can retry internally and has no equivalent setting. If only one send is authorized, skip hosted MCP and use the CLI only if you can verify that the transport cannot resend. After a lost response, retry only if another charge is authorized. Use the same inputs without `--refresh` or `refresh: true` to recover a matching saved answer. Overlapping reads can both charge.
+- The `bird-cli` skill now directs you to the Verify API, SDKs or Dashboard to start and check Flash Calls. It explains how to manage settings and recover verification results in the CLI.
+
 ## 0.107.0
 
 - **Breaking:** Use `connectors_get` to inspect connector setup in MCP. `webhooks_create` now requires credentials for connectors. MCP also flags potentially irreversible changes, test deliveries and paid Competitive Insights reads.

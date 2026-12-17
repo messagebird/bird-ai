@@ -44,7 +44,7 @@ Each `references/` link below points to a file beside this one. If your copy has
 - Author, check, preview and publish a voice sequence, read the node catalogue, or read and cancel its runs (`bird voice sequences`) → [voice-sequences](references/voice-sequences.md)
 - Buy an eSIM, add data, deliver installation details, or manage recurring packages (`bird esim`) → [eSIM](references/esim.md)
 - Provision Realtime apps and rotate the keys their clients connect with (`bird realtime`) → [realtime](references/realtime.md)
-- Verify a recipient with a passcode or Flash Call, read Flash settings, or recover a verification's status (`bird verify`) → [verify](references/verify.md)
+- Verify a recipient with a passcode, manage Flash Call settings or recover a verification's status (`bird verify`) → [verify](references/verify.md)
 - Find out about a recipient before you use it — grade an email address, or identify a phone number and its network (`bird lookup`) → [lookup](references/lookup.md)
 - Manage media-library assets and folders (`bird assets`) → [media library](references/media-library.md)
 - Manage contacts, audiences, and contact properties (`bird contacts`, `bird audiences`, `bird contact-properties`) → [contacts](references/contacts.md)
