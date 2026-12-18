@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.108.0
+
+- Add `bird voice sip-users` (`list`, `get`, `create`, `update`, `delete`, `issue-credential`, `revoke-credentials`) and `bird voice registrations` (`list`, `get`, `update`), with matching MCP tools, to manage SIP users, issue and revoke their phones' and apps' credentials, and see which browser phones and devices are registered. `bird voice registrations update` changes only your own browser phone, so it needs a login with `bird auth login --scope voice:write`; an API key gets 403.
+- The `bird-cli` skill now directs Flash Call checks to the application that started the call and explains how to recover a lost response before risking another charge.
+
 ## 0.107.1
 
 - Competitive Insights now guides agents to estimate watched-brand reads with `bird email competitive pricing-estimate` or the `email_competitive_pricing_estimate` MCP tool and ask before spending more than 1 in the wallet’s currency. Direct calls can still charge the wallet. In the CLI, use `--max-retries 0` before the first paid read. This stops CLI retries, but the HTTP transport can still resend. Hosted MCP can retry internally and has no equivalent setting. If only one send is authorized, skip hosted MCP and use the CLI only if you can verify that the transport cannot resend. After a lost response, retry only if another charge is authorized. Use the same inputs without `--refresh` or `refresh: true` to recover a matching saved answer. Overlapping reads can both charge.

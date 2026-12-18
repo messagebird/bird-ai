@@ -13,8 +13,9 @@ Use `bird verify verifications` to send and check passcodes or read verification
 Then branch on what they asked for:
 
 - **Send (or resend) a passcode** → _Create_ below.
-- **Check a code the recipient submitted** → _Check_ below.
+- **Check a passcode the recipient submitted** → _Check_ below.
 - **The recipient says nothing arrived** → _Next channel_ below.
+- **Verify an incoming caller number** → _Check a Flash Call_ below.
 - **Check Flash Call access or change destinations or spending** → _Flash Call settings_ below.
 - **Recover a result after a lost response** → _Read status_ below.
 
@@ -28,7 +29,7 @@ Then branch on what they asked for:
 
 Starting a verification for a recipient who already has one in progress **re-sends** the code after the resend cooldown rather than opening a second one — so the same command both sends and resends.
 
-**Done when** the command returns a verification object with an `id` and `status: pending`. The passcode is never returned; ask the recipient for the code, then check it.
+**Done when** the command returns a verification object with an `id` and `status: pending`. Bird never returns the passcode. Have the recipient enter it in the application. Keep codes out of chat.
 
 ## Check
 
@@ -44,6 +45,12 @@ Unlike creating again, it skips the resend cooldown and moves channel rather tha
 
 **Done when** the command returns the verification with `last_channel` advanced. A verification whose plan is exhausted returns `E13020 NoNextChannel` (exit `2`) — create the verification again to resend on its current channel instead.
 
+## Check a Flash Call
+
+Use the Verify API or an SDK to create and check Flash Calls. Have the recipient enter the incoming caller number or its last digits in the application that started the call. The application checks them with `POST /v1/verify/flash-calls/check` for the same recipient. Keep the number and digits out of chat. The passcode command checks a different verification type.
+
+Use the Dashboard to manage settings or start a separate test. A fresh test page cannot check an existing application call. To read the result, use `bird verify verifications get <id>` or `verify_verifications_get` over MCP.
+
 ## Flash Call settings
 
 Run `bird verify flash-calls settings get` with `verify:read`. Check `enabled`, the effective `countries` and `spend_limit_status`. When the status is `ready`, a null `spend_limit` means unlimited spending. Bird must approve access for the organization.
@@ -56,11 +63,11 @@ To pause calls immediately, stop new submissions from the application first. An 
 
 ## Read status
 
-Use `bird verify verifications get <id>` after a lost check response. It recovers the current status without sending again. You can also read Flash Call results here. Use the Verify API, SDKs or Dashboard to create and check Flash Calls.
+Use `bird verify verifications get <id>` after a lost check response. It recovers the current status without sending again. This works for both passcodes and Flash Calls.
 
 If you don't have the ID, use `bird verify verifications list` with the recipient and creation window. Follow the returned cursors through every page.
 
-For a lost Flash Call create response with no usable idempotency key, use `--phone-number` and set `--created-after` at least 120 seconds before the request because Bird can reuse a live session. Identify Flash sessions by `channels`. Avoid `--channel flash_call` during recovery because it matches `last_channel`, which can be empty before placement or after a refusal.
+If a Flash Call create response was lost and the original request or key is unavailable, the key expired or replay returned `E01005`, check history and events before using a new key. A new key can place another paid call. In the list command, use `--phone-number` and set `--created-after` at least 120 seconds before the request because Bird can reuse a live session. Identify Flash sessions by `channels`. Avoid `--channel flash_call` during recovery because it matches `last_channel`, which can be empty before placement or after a refusal.
 
 Match the original session by its metadata, ID or events. Replicas can lag, so retry missing or stale reads with bounded backoff. Leave ambiguous matches unresolved. An empty result does not mean it is safe to call again.
 
