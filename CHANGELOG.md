@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.108.1
+
+- The `bird-cli` skill now explains that hosted MCP skips Bird’s automatic retries for Competitive Insights refreshes. HTTP can still resend the request and incur another charge. Clearing `refresh` restores automatic retries on hosted MCP. If only one send is authorized, stop unless you can rule out both retries and HTTP resends.
+
 ## 0.108.0
 
 - Add `bird voice sip-users` (`list`, `get`, `create`, `update`, `delete`, `issue-credential`, `revoke-credentials`) and `bird voice registrations` (`list`, `get`, `update`), with matching MCP tools, to manage SIP users, issue and revoke their phones' and apps' credentials, and see which browser phones and devices are registered. `bird voice registrations update` changes only your own browser phone, so it needs a login with `bird auth login --scope voice:write`; an API key gets 403.
