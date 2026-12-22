@@ -6,4 +6,6 @@ Complete [Insights access](inbox-insights-access.md) with `inbox_insights:read`.
 
 All reports enforce domain ownership and leave monitoring unchanged. An unowned or unverified domain returns not-found. Use each response's section status to decide whether measurements are available.
 
+Read `window` in UTC. Quote only non-null rates with status `ok`. Zero is a measurement. Report `status` and `source` separately for SPF, DKIM and DMARC. `google_postmaster` covers mail Google received. `dmarc_rua` covers mail in aggregate receiver reports. Use `sources.latest_data_date` only for the sending-source table. For `dmarc_rua`, each SPF or DKIM rate counts only passes aligned with the From domain. Seed tests measure results at seed mailboxes. Do not infer failure counts from percentages or message volume.
+
 Done when the requested data and any missing-measurement statuses have been reported.

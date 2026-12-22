@@ -6,4 +6,6 @@ Run `bird email inbox-insights seed-tests list --sending-domain <domain>`. Omit 
 
 Only `latest` has full detail. For any other test, run `bird email inbox-insights seed-tests get <test-id> --sending-domain <domain>` with the `test_id` of a `tests.items` row that has a `tested_at`; a test still awaiting its send, or run for another domain, answers not-found. `registration_id` cannot locate a history row, and missing history does not prove registration failed. The returned `quota` reports organization-wide use and the next reset.
 
+For the matching test, read `auth.status` and `tested_at` in the detail. In history, use `latest.auth` only if `latest.test_id` matches. Older tests without a registration can cover multiple sends from a recurring campaign. Quote non-null authentication rates only when `auth.status` is `ok`. Read `inbox_rate_percent` independently. Zero is a measurement. The seed count does not tell you how many messages each check evaluated. Do not infer failure counts or a cause of spam placement.
+
 Done when the results, selected window and any truncation are reported.

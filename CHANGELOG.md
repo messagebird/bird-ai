@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.108.2
+
+- Inbox Insights guidance now explains how to read each authentication check’s `source` and `status` and compare domain reports with one seed test.
+- Inbox Insights guidance now explains how to compare seed tests with weighted placement and how to interpret `measurement.weighting.source` when reading industry benchmarks.
+- The Bird CLI skill's voice diagnosis guidance explains the `suppressed` rejection reason: do not redial a number on the Do-Not-Call list.
+
 ## 0.108.1
 
 - The `bird-cli` skill now explains that hosted MCP skips Bird’s automatic retries for Competitive Insights refreshes. HTTP can still resend the request and incur another charge. Clearing `refresh` restores automatic retries on hosted MCP. If only one send is authorized, stop unless you can rule out both retries and HTTP resends.
