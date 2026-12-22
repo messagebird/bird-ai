@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.109.0
+
+- Purchase up to 20 new eSIMs in a batch and track each order's outcome. CLI and MCP purchases use one browser confirmation for the batch.
+- The Bird CLI skill now explains when to move to the next dialer card or wait for calling hours to open.
+
 ## 0.108.2
 
 - Inbox Insights guidance now explains how to read each authentication check’s `source` and `status` and compare domain reports with one seed test.

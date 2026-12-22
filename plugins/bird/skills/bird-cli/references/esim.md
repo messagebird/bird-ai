@@ -3,6 +3,7 @@
 Choose the requested operation, then follow its state checks and completion criteria.
 
 - [Purchase or top up](esim-purchase.md)
+- [Purchase a batch](esim-bulk-purchase.md)
 - [Retrieve installation credentials](esim-credentials.md)
 - [Deliver installation details](esim-delivery.md)
 - [Suspend connectivity](esim-suspend.md)
