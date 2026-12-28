@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.111.0
+
+- Add `bird esim overview` and `bird esim analytics` with matching MCP tools for fleet balances, expiry counts, purchase trends, and spend by currency.
+
 ## 0.110.0
 
 - Add `esim_id` and `acknowledge_shortened_validity` to eSIM batch purchase items to top up existing profiles alongside new purchases.

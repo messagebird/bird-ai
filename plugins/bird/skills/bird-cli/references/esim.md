@@ -2,6 +2,7 @@
 
 Choose the requested operation, then follow its state checks and completion criteria.
 
+- [Review fleet overview and purchase analytics](esim-analytics.md)
 - [Purchase or top up](esim-purchase.md)
 - [Purchase a batch](esim-bulk-purchase.md)
 - [Retrieve installation credentials](esim-credentials.md)
