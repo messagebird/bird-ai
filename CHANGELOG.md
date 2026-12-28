@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.110.0
+
+- Add `esim_id` and `acknowledge_shortened_validity` to eSIM batch purchase items to top up existing profiles alongside new purchases.
+- Competitive Insights watched-target error E24015, Explore audience help, and the `bird-cli` skill now explain when to replace a watched subject, how to keep a distinct domain in `--with` for overlap, and where to read `watchlist_brand_id` when opening a campaign.
+- The `bird-cli` skill's `bird email inbox-insights benchmarks` industry reference now explains how to check `industry` on `no_data` responses to separate an unmatched domain from an industry without a published median, and to verify reporting dates, `source`, and `weight_set_id` before comparing rates.
+- Inbox Insights seed-test descriptions now clarify that `share_percent` on `gmail_category` covers messages with category data across inbox and spam, so use `inbox_rate_percent` on the Gmail row to measure inbox placement.
+
 ## 0.109.0
 
 - Purchase up to 20 new eSIMs in a batch and track each order's outcome. CLI and MCP purchases use one browser confirmation for the batch.
