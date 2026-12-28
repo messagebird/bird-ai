@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.111.1
+
+- The `bird-cli` skill covers placing a WhatsApp call with `bird voice calls create`: write both `from` and `to` as `wa+<E.164>`, or neither.
+
 ## 0.111.0
 
 - Add `bird esim overview` and `bird esim analytics` with matching MCP tools for fleet balances, expiry counts, purchase trends, and spend by currency.
