@@ -51,6 +51,8 @@ Content lives on a draft, and a template holds at most one open draft. Nothing w
 
 `set` replaces the language rather than merging it, so the file carries the language's complete `components` every time. There is no flag for content: a block holds nested arrays of its own, which no flat flag expresses. `--example` prints the shape.
 
+For WhatsApp calling, a utility or marketing language takes either one `voice_call` button (`{"type":"voice_call","text":"Call us","ttl_minutes":10080}`, with `text` and `ttl_minutes` optional, and `ttl_minutes` from 1440 to 43200) or a `{"type":"call_permission_request"}` block, which carries only its `type` and cannot sit beside `buttons` or a `carousel`. A send can set the call button's own reference, up to 512 characters, as `button_payload` in `--parameters`.
+
 `bird whatsapp templates update <template-ref>` changes the display name, description, and language policies. It never moves the slug or the category, and it never touches content.
 
 `bird whatsapp templates duplicate <template-ref> --waba <waba>` copies a template into a new one holding the source's content as an open draft, which is how a Bird built-in becomes something the workspace can edit. The copy names the account it lands on rather than inheriting the source's, and calls WhatsApp zero times.

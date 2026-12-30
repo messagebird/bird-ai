@@ -1,6 +1,6 @@
 # Preview a WhatsApp draft
 
-For a visual check of a drafted service message, save the Bird send payload as JSON and run `bird whatsapp preview --body-file message.json`. Use `--body-file -` to read stdin; `--open` also opens the browser. Authentication is not required and no message is sent.
+For a visual check of a drafted service message, save the Bird send payload as JSON and run `bird whatsapp preview --body-file message.json`. Use `--body-file -` to read stdin; `--open` also opens the browser. Authentication is not required and no message is sent. The builder cannot preview `call_permission_request` or `voice_call` messages; check those with `bird whatsapp send --dry-run`.
 
 The JSON result contains `preview_url`, which loads the message into the [public WhatsApp builder](https://bird.com/tools/whatsapp-message-builder). Return this link to the user when they ask to see an LLM-generated payload. MCP callers use `whatsapp_preview` with the send body in `payload`.
 

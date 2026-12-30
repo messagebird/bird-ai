@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.112.0
+
+- The `bird-cli` skill now covers WhatsApp call buttons and call permission requests: sending them with `bird whatsapp send`, putting them in templates, and reading the contact's answer.
+- The `bird-cli` skill's WhatsApp calling guidance now says that every `--enabled` replaces the number's existing call destination, that WhatsApp can choose `allow_unless_permission_revoked` when calling is first turned on without a permission mode, and that calling can read as on with no voice number until an enable that answered `503` is sent again.
+
 ## 0.111.1
 
 - The `bird-cli` skill covers placing a WhatsApp call with `bird voice calls create`: write both `from` and `to` as `wa+<E.164>`, or neither.
