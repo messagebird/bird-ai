@@ -49,7 +49,7 @@ Content lives on a draft, and a template holds at most one open draft. Nothing w
 3. `bird whatsapp templates versions create <template-ref>` opens the draft. It is safe to call when unsure: a template has one draft, so this returns the open one rather than a second. `bird whatsapp templates get <template-ref>` reports it as `draft_version_id`, which skips the call.
 4. `bird whatsapp templates versions languages set <template-ref> <version-id> <language> --body-file <file>` writes one language, once per language.
 
-`set` replaces the language rather than merging it, so the file carries the language's complete `components` every time. There is no flag for content: a block holds nested arrays of its own, which no flat flag expresses. `--example` prints the shape.
+`set` replaces the language, so the file carries the language's complete `components` every time. If the language contains a Flow button, edit it in the Bird Dashboard. Omitting the button still returns E15126. Use `--example` to see the file format.
 
 For WhatsApp calling, a utility or marketing language takes either one `voice_call` button (`{"type":"voice_call","text":"Call us","ttl_minutes":10080}`, with `text` and `ttl_minutes` optional, and `ttl_minutes` from 1440 to 43200) or a `{"type":"call_permission_request"}` block, which carries only its `type` and cannot sit beside `buttons` or a `carousel`. A send can set the call button's own reference, up to 512 characters, as `button_payload` in `--parameters`.
 
@@ -80,11 +80,10 @@ Check before you freeze. `bird whatsapp templates versions submit <template-ref>
 
 Then submit for real by dropping `--validate-only`. That freezes the draft as an immutable version and answers `202`. Only the languages whose content differs from their approved copy go to WhatsApp as `pending`; one that already matches carries its `approved` verdict forward and is never sent, so a submit whose languages are all unchanged comes back settled with nothing to poll for. Use a different `--idempotency-key` for the check and the submit, because reusing one key with a different body is rejected. No replacement draft opens afterwards, so the next round of edits starts at `versions create` again.
 
-Meta reviews each submitted language. Bird does not review templates. Meta's systems approve some languages automatically. Others take longer, with no estimate or guarantee. Bird records each verdict automatically. There is nothing for a person to do while a language is `pending`. No command refreshes or hurries it. Bird support cannot speed it up either. A pending language's `whatsapp_manager_url` opens it in WhatsApp Manager for people with access to the business portfolio. The link can take a minute after submitting to appear.
+A language marked `pending` is waiting for Meta's decision. Some reviews take minutes. A full day in review is normal. Bird updates each language's status automatically. If submission fails, the language shows `submit_failed`. Utility and marketing templates don't require business verification for approval. A pending review alone doesn't need a support ticket. Bird support can't speed it up.
 
-Approval arrives per language:
-
-- `bird whatsapp templates get <template-ref>` reports `pending_version_id`, which stays set while any language is unresolved and is absent when the submit settled on the spot. That is what to poll. Its `status` is the aggregate: `active` means at least one language is sendable, not all of them.
+- Check `bird whatsapp templates get <template-ref>` later. The template's `pending_version_id` stays set while any language awaits a decision, even if the template is `active`. When review ends, it returns to `null`.
+- Find that version in `bird whatsapp templates versions list <template-ref>` to check each language's status. Both commands return `whatsapp_manager_url` per language. When available, the link opens WhatsApp Manager for people with access to the business portfolio.
 - `bird whatsapp templates versions languages list <template-ref> <version-id>` reports each language's own verdict. `approved` sends; `rejected`, `submit_failed`, and `paused` need an edit on a fresh draft, because WhatsApp accepts an edit to a paused language and a resubmit is what clears it; `disabled`, `limit_exceeded`, and `in_appeal` refuse an edit outright, so they only need re-reading until WhatsApp moves them.
 - `available_languages` on the template is exactly what a send can resolve right now.
 
@@ -108,7 +107,7 @@ The send itself, and its flags, belong to [whatsapp](whatsapp.md) — go there t
 ## Traps
 
 - **A draft is not a version, and neither is sendable until approved.** `create` returns a template with `status: draft` and nothing at WhatsApp. Only a submitted, approved version serves a send.
-- **`set` replaces, it does not merge.** Sending only the block you changed deletes the rest of the language. Read the language first and write it back whole.
+- **Read the language before you replace it.** Edit languages with Flow buttons in the Bird Dashboard. For other languages, send every block you want to keep.
 - **Every variable needs an example value.** WhatsApp reviews the filled message rather than the template, so a block with placeholders and no `example_parameters` is refused at submit.
 - **A language under review refuses a write.** WhatsApp holds it until the review finishes, so an edit during `pending` fails rather than queueing.
 - **The four destructive commands need `--yes`.** `templates delete`, `versions delete`, `languages delete` and `languages discard` each refuse with `confirmation_required` without it, so a non-interactive run fails on the first attempt.

@@ -13,9 +13,11 @@ The plugin also declares Bird's hosted MCP server at `https://mcp.bird.com`, a r
 
 Registering the server is separate from authenticating it. The server is OAuth-gated, so sign in once per client: in Claude Code run `/mcp`, select `bird`, and choose **Authenticate**, then approve Bird's consent screen in the browser. Until you do, the tools are listed and calls fail. Per-client steps are in the [marketplace README](../../README.md).
 
-## Credentials
+## Credentials & feedback
 
-The plugin reads no credentials itself and sends nothing on its own. The MCP server signs in with OAuth in your browser. The `bird-cli` skill runs your local `bird` CLI and documents only its OAuth login (`bird auth login`), which the CLI uses to call the Bird API. The skill runs `bird platform feedback` only when you ask or approve sending feedback; running that command directly submits immediately.
+The plugin reads no credentials itself. The hosted MCP server signs in with OAuth in your browser, and the `bird-cli` skill runs your local `bird` CLI using whichever credential you have configured (browser OAuth via `bird auth login`, workspace API keys, organization master keys, or Integration service accounts).
+
+When you ask the agent to send feedback, it calls `bird platform feedback` / `platform_feedback` with `author: "user"`. When the agent hits a genuine Bird API, schema, or tool defect during work, the skill and MCP instructions also allow it to submit a concise `author: "agent"` rough-edge report to Bird automatically (rate-limited, deduplicated, and scrubbed of credentials, emails, and phone numbers before storage; never customer content). If you prefer to review or block these calls, configure your harness's tool-approval rules for `platform_feedback` / `bird platform feedback`.
 
 ## Install
 

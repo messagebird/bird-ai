@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.113.0
+
+- Add optional `--author`, `--operation`, and `--request-id` flags to `bird platform feedback` (and matching `author`, `operation`, and `request_id` inputs on `platform_feedback`), and accept API keys, organization master keys, and Integration service accounts in addition to OAuth logins.
+- Add `whatsapp_manager_url` to each language on WhatsApp templates and their version summaries. Use the link to open the language in WhatsApp Manager if you have access to the business portfolio.
+- The guidance for connecting a WhatsApp Business app number now says which Meta signup errors only Meta or an admin of another business portfolio can solve, and what to do instead of opening a support ticket.
+- Replacing a WhatsApp draft language that contains a Flow button now returns E15126 to protect the button configuration. Edit that language in the Bird Dashboard.
+
 ## 0.112.0
 
 - The `bird-cli` skill now covers WhatsApp call buttons and call permission requests: sending them with `bird whatsapp send`, putting them in templates, and reading the contact's answer.
