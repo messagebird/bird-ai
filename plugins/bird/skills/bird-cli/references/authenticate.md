@@ -12,7 +12,7 @@ Before creating or sending an email broadcast, run `bird auth status --workflow 
 
 Domain lookup and template editing have separate permissions. `--all-scopes` expands the full missing-scope list in text output or includes it alongside a focused JSON workflow result. Plain JSON status also includes that list when discovery succeeds.
 
-Plain `bird auth login` requests a **read-only baseline**, not everything the user holds: workspace, emails, domains, analytics, email marketing, webhooks, mailbox, and SMS reads. Every write, and every `org:` scope, is a deliberate step-up. So a login that succeeded still 403s the first time you try to send, register, or verify something.
+Plain `bird auth login` requests a **read-only baseline**, not everything the user holds: workspace, emails, domains, analytics, contacts, email marketing, webhooks, mailbox, and SMS reads. Every write, and every `org:` scope, is a deliberate step-up. So a login that succeeded still 403s the first time you try to send, register, or verify something.
 
 Two ways up. `--yolo` requests the full delegable catalogue and lets the consent screen cap it to what the signing-in user actually holds — the right default for an agent that will do more than read. `--scope` (repeatable) **replaces** the baseline with exactly the scopes you list (it is not additive), dropping every other one, so use it only to mint a deliberately minimal token. The two are mutually exclusive; passing both fails with `scope_conflict`.
 

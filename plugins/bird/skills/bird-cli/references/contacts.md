@@ -6,6 +6,10 @@ Three related resources behind the workspace's contact data. A **contact** is a 
 - `bird audiences` manages groups and their membership: `list`, `get`, `create`, `update`, `delete`, plus `membership`, `membership-history`, `list-contacts`, `add-contacts`, `remove-contacts`, `remove-contact`.
 - `bird contact-properties` manages custom fields: `list`, `get`, `create`, `update`, `archive`, `unarchive`.
 
+## Permissions
+
+Reads require `contacts:read` (included in plain `bird auth login`; `email_marketing:read` is also accepted). Writes require `contacts:write` (or `email_marketing:write`).
+
 ## Contacts
 
 - `bird contacts list` returns a page of contacts (cursor envelope; page with `--limit`/`--starting-after`). `bird contacts get <contact-id>` returns one.

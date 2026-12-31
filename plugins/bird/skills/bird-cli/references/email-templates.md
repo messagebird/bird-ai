@@ -11,7 +11,7 @@ Sending a template is not here — it is a payload mode of [email](email.md) `se
 
 ## Permissions
 
-Reads need `email_management:read`, and `bird email templates parameters` also needs `email_marketing:read`; every mutation needs `email_management:write`. A plain login requests read permissions, so check [authentication](authenticate.md) and step up before writing.
+Reads need `email_management:read`, and `bird email templates parameters` also needs `contacts:read` (or `email_marketing:read`); every mutation needs `email_management:write`. A plain login requests read permissions, so check [authentication](authenticate.md) and step up before writing.
 
 ## The authoring loop
 

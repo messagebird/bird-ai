@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.113.1
+
+- Document `contacts` and cross-channel `/v1/labels` scope alternatives in the `bird-cli` skill references.
+
 ## 0.113.0
 
 - Add optional `--author`, `--operation`, and `--request-id` flags to `bird platform feedback` (and matching `author`, `operation`, and `request_id` inputs on `platform_feedback`), and accept API keys, organization master keys, and Integration service accounts in addition to OAuth logins.

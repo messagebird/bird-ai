@@ -6,11 +6,11 @@ The workspace's label catalogue: one record per label, with a name unique in the
 
 The five commands need three scopes. A token or key minted with a narrower `--scope` fails the others with exit `4` (`403`):
 
-| Command            | Scope                      |
-| ------------------ | -------------------------- |
-| `list`, `get`      | `workspace:read`           |
-| `create`, `update` | `mailbox:write`            |
-| `delete`           | `mailbox_management:write` |
+| Command            | Scope                                                                              |
+| ------------------ | ---------------------------------------------------------------------------------- |
+| `list`, `get`      | `workspace:read`                                                                   |
+| `create`, `update` | `mailbox:write`, `whatsapp:write`, or `amb:write`                                  |
+| `delete`           | `mailbox_management:write`, `whatsapp_management:write`, or `amb_management:write` |
 
 ## Reading
 
@@ -27,7 +27,7 @@ The five commands need three scopes. A token or key minted with a narrower `--sc
 
 ## Traps
 
-- **The workspace holds at most 100 labels.** A write that would add one past the limit fails with `E17057`. Delete labels the workspace no longer uses, then retry. Finding and deleting them needs `workspace:read` and `mailbox_management:write`, including for a WhatsApp or Apple Messages integration.
+- **The workspace holds at most 100 labels.** A write that would add one past the limit fails with `E17057`. Delete labels the workspace no longer uses, then retry. Finding and deleting them needs `workspace:read` and one of `mailbox_management:write`, `whatsapp_management:write`, or `amb_management:write`.
 - **Writing a new label name onto a conversation creates it in the catalogue.** That counts toward the 100, so reuse a listed label where one fits.
 
 These actions inherit the output (`--format`), exit-code, and credential-resolution conventions from the `bird-cli` entry; the credential step itself is [authenticate](authenticate.md).
